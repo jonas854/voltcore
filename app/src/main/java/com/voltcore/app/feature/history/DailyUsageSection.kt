@@ -77,14 +77,14 @@ private fun DayCard(state: DailyUsageState, barColor: Color) {
         ) {
             Column(Modifier.weight(1f)) {
                 Text(
-                    "Battery by day",
+                    "Bateria por dia",
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 if (visible.isNotEmpty()) {
                     Text(
                         "${shortDate(visible.first().date)} – ${shortDate(visible.last().date)}" +
-                            "  ·  tap a day",
+                            "  ·  toque em um dia",
                         style = VoltText.caption,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -127,22 +127,22 @@ private fun DaySummary(day: DayUsage, state: DailyUsageState) {
         color = MaterialTheme.colorScheme.onSurface,
     )
     if (day.hasData) {
-        DetailRow("Battery used", pctWithMah(day.usedPct, state.capacityMah))
-        DetailRow("Charged", "${day.chargedPct.roundToInt()}%")
-        DetailRow("Time on battery", Fmt.duration(day.onBatteryMs) ?: "—")
+        DetailRow("Bateria usada", pctWithMah(day.usedPct, state.capacityMah))
+        DetailRow("Carregado", "${day.chargedPct.roundToInt()}%")
+        DetailRow("Tempo na bateria", Fmt.duration(day.onBatteryMs) ?: "—")
     } else {
         Text(
-            "No battery readings for this day.",
+            "Nenhuma leitura de bateria neste dia.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
     state.screenByHour?.let { perHour ->
-        DetailRow("Screen on", Fmt.duration(perHour.sum()) ?: "0m")
+        DetailRow("Tela ligada", Fmt.duration(perHour.sum()) ?: "0m")
     }
     if (day.onBatteryMs >= HOUR_MS) {
         val rate = day.usedPct / (day.onBatteryMs.toFloat() / HOUR_MS)
-        DetailRow("Average drain", "%.1f%% per hour".format(rate))
+        DetailRow("Consumo médio", "%.1f%% por hora".format(rate))
     }
 }
 
@@ -150,19 +150,19 @@ private fun DaySummary(day: DayUsage, state: DailyUsageState) {
 private fun HourCard(state: DailyUsageState, day: DayUsage, usedColor: Color, chargedColor: Color) {
     GlassCard {
         Text(
-            "Hour by hour",
+            "Hora por hora",
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
         Text(
-            "${longDate(day.date)}  ·  tap an hour",
+            "${longDate(day.date)}  ·  toque em uma hora",
             style = VoltText.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            LegendKey(usedColor, "Used (down)")
-            LegendKey(chargedColor, "Charged (up)")
+            LegendKey(usedColor, "Usado (para baixo)")
+            LegendKey(chargedColor, "Carregado (para cima)")
         }
         Spacer(Modifier.height(6.dp))
         HourBarChart(
@@ -187,18 +187,18 @@ private fun HourDetail(state: DailyUsageState, hour: HourUsage) {
         color = MaterialTheme.colorScheme.onSurface,
     )
     if (hour.hasData) {
-        DetailRow("Battery used", pctWithMah(hour.usedPct, state.capacityMah, decimals = 1))
-        if (hour.chargedPct > 0f) DetailRow("Charged", "%.1f%%".format(hour.chargedPct))
-        DetailRow("On battery", "${(hour.onBatteryMs / 60_000).toInt()} min")
+        DetailRow("Bateria usada", pctWithMah(hour.usedPct, state.capacityMah, decimals = 1))
+        if (hour.chargedPct > 0f) DetailRow("Carregado", "%.1f%%".format(hour.chargedPct))
+        DetailRow("Na bateria", "${(hour.onBatteryMs / 60_000).toInt()} min")
     } else {
         Text(
-            "No battery readings for this hour.",
+            "Nenhuma leitura de bateria nesta hora.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
     state.screenByHour?.let { perHour ->
-        DetailRow("Screen on", "${(perHour[hour.hour] / 60_000).toInt()} min")
+        DetailRow("Tela ligada", "${(perHour[hour.hour] / 60_000).toInt()} min")
     }
 
     val apps = state.hourApps
@@ -206,13 +206,13 @@ private fun HourDetail(state: DailyUsageState, hour: HourUsage) {
         !state.usageAccess -> Unit
         apps == null -> Unit
         apps.isEmpty() -> Text(
-            "No app was on screen for more than 30 seconds.",
+            "Nenhum app ficou na tela por mais de 30 segundos.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         else -> {
             Spacer(Modifier.height(6.dp))
-            SectionLabel("Apps on screen this hour")
+            SectionLabel("Apps em tela nesta hora")
             Spacer(Modifier.height(4.dp))
             apps.forEach { app ->
                 Row(
@@ -237,7 +237,7 @@ private fun HourDetail(state: DailyUsageState, hour: HourUsage) {
                 }
             }
             Text(
-                "Screen time, not battery — Android does not split an hour's drain by app.",
+                "Tempo de tela, não bateria — o Android não divide o consumo de uma hora por app.",
                 style = VoltText.caption,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -256,20 +256,20 @@ private fun MonthCard(state: DailyUsageState) {
     val perDay = used / recorded.size
     GlassCard {
         Text(
-            today.month.getDisplayName(TextStyle.FULL, Locale.getDefault()) + " so far",
+            today.month.getDisplayName(TextStyle.FULL, Locale.getDefault()) + " até agora",
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
         )
         Text(
-            "${recorded.size} day${if (recorded.size == 1) "" else "s"} with readings",
+            "${recorded.size} dia${if (recorded.size == 1) "" else "s"} com leituras",
             style = VoltText.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(6.dp))
-        DetailRow("Battery used", pctWithMah(used, state.capacityMah))
-        DetailRow("Full charges' worth", "%.1f".format(used / 100f))
-        DetailRow("Average per day", "${perDay.roundToInt()}%")
-        DetailRow("30-day pace", "≈ %.0f full charges".format(perDay * 30 / 100f))
+        DetailRow("Bateria usada", pctWithMah(used, state.capacityMah))
+        DetailRow("Equivalente a cargas completas", "%.1f".format(used / 100f))
+        DetailRow("Média por dia", "${perDay.roundToInt()}%")
+        DetailRow("Ritmo de 30 dias", "≈ %.0f cargas completas".format(perDay * 30 / 100f))
     }
 }
 
@@ -279,17 +279,17 @@ private fun AccessCard(state: DailyUsageState, onGrantUsageAccess: () -> Unit) {
     if (coverage.dumpGranted && state.usageAccess) return
 
     GlassCard(accent = VoltTheme.colors.warn) {
-        SectionLabel("Fill in more history")
+        SectionLabel("Preencher mais histórico")
         Spacer(Modifier.height(6.dp))
 
         if (!coverage.dumpGranted) {
             val since = coverage.firstMs?.let { shortDate(epochToDate(it)) }
             Text(
-                (since?.let { "VoltCore has been recording since $it. " } ?: "") +
-                    "Android itself keeps about two weeks of battery history, including days " +
-                    "before VoltCore was installed. To let VoltCore read it, connect the phone " +
-                    "to a computer once and run these two lines — no other app is needed, and " +
-                    "they stay granted after a reboot:",
+                (since?.let { "O VoltCore registra desde $it. " } ?: "") +
+                    "O próprio Android guarda cerca de duas semanas de histórico de bateria, incluindo dias " +
+                    "antes da instalação do VoltCore. Para o VoltCore ler esse histórico, conecte o celular " +
+                    "a um computador uma vez e execute estas duas linhas — nenhum outro app é necessário e " +
+                    "elas permanecem concedidas após reinicializar:",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -303,13 +303,13 @@ private fun AccessCard(state: DailyUsageState, onGrantUsageAccess: () -> Unit) {
         if (!state.usageAccess) {
             if (!coverage.dumpGranted) Spacer(Modifier.height(12.dp))
             Text(
-                "Screen time and apps for each hour need Usage access — a switch in your " +
-                    "phone's own settings.",
+                "O tempo de tela e os apps de cada hora precisam do Acesso ao uso — uma chave nas " +
+                    "configurações do próprio celular.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             TextButton(onClick = onGrantUsageAccess, contentPadding = PaddingValues(0.dp)) {
-                Text("Open Usage access", color = MaterialTheme.colorScheme.primary)
+                Text("Abrir Acesso ao uso", color = MaterialTheme.colorScheme.primary)
             }
         }
     }
@@ -338,7 +338,7 @@ private fun CopyableCommand(command: String) {
                 ?.setPrimaryClip(ClipData.newPlainText("adb command", command))
             copied = true
         }) {
-            Text(if (copied) "Copied" else "Copy", color = MaterialTheme.colorScheme.primary)
+            Text(if (copied) "Copiado" else "Copiar", color = MaterialTheme.colorScheme.primary)
         }
     }
 }
@@ -370,8 +370,8 @@ private fun shortDate(date: LocalDate): String = date.format(DateTimeFormatter.o
 private fun longDate(date: LocalDate): String {
     val today = LocalDate.now()
     return when (date) {
-        today -> "Today"
-        today.minusDays(1) -> "Yesterday"
+        today -> "Hoje"
+        today.minusDays(1) -> "Ontem"
         else -> date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM"))
     }
 }

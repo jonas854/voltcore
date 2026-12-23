@@ -208,7 +208,7 @@ private fun nearestIndex(
 private fun EmptyChart(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         Text(
-            "Not enough data yet",
+            "Dados insuficientes ainda",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

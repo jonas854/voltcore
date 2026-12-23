@@ -35,23 +35,23 @@ class TelemetryDiagnostics(private val context: Context) {
             context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         }.getOrNull()
 
-        out += property("Capacity (%)", BatteryManager.BATTERY_PROPERTY_CAPACITY)
-        out += property("Current now", BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
-        out += property("Current average", BatteryManager.BATTERY_PROPERTY_CURRENT_AVERAGE)
-        out += property("Charge counter", BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
-        out += property("Energy counter", BatteryManager.BATTERY_PROPERTY_ENERGY_COUNTER)
+        out += property("Capacidade (%)", BatteryManager.BATTERY_PROPERTY_CAPACITY)
+        out += property("Corrente atual", BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
+        out += property("Corrente média", BatteryManager.BATTERY_PROPERTY_CURRENT_AVERAGE)
+        out += property("Contador de carga", BatteryManager.BATTERY_PROPERTY_CHARGE_COUNTER)
+        out += property("Contador de energia", BatteryManager.BATTERY_PROPERTY_ENERGY_COUNTER)
 
-        out += entry("Level", intent?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)?.takeIf { it >= 0 })
-        out += entry("Scale", intent?.getIntExtra(BatteryManager.EXTRA_SCALE, -1)?.takeIf { it > 0 })
-        out += entry("Voltage (mV)", intent?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1)?.takeIf { it > 0 })
+        out += entry("Nível", intent?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)?.takeIf { it >= 0 })
+        out += entry("Escala", intent?.getIntExtra(BatteryManager.EXTRA_SCALE, -1)?.takeIf { it > 0 })
+        out += entry("Voltagem (mV)", intent?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1)?.takeIf { it > 0 })
         out += entry(
-            "Temperature (0.1C)",
+            "Temperatura (0,1 °C)",
             intent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE)
                 ?.takeIf { it != Int.MIN_VALUE },
         )
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             out += entry(
-                "Cycle count",
+                "Contagem de ciclos",
                 intent?.getIntExtra(BatteryManager.EXTRA_CYCLE_COUNT, -1)?.takeIf { it > 0 },
             )
         }
@@ -59,18 +59,18 @@ class TelemetryDiagnostics(private val context: Context) {
         val sysfsRoot = File("/sys/class/power_supply")
         val listed = runCatching { sysfsRoot.listFiles()?.size }.getOrNull()
         out += DiagnosticEntry(
-            "sysfs directory",
-            if (listed != null && listed > 0) "$listed nodes" else "not listable",
+            "diretório sysfs",
+            if (listed != null && listed > 0) "$listed nodes" else "não listável",
             listed != null && listed > 0,
         )
         val probe = SysfsProbe()
-        out += DiagnosticEntry("sysfs readable", if (probe.isAvailable) "yes" else "denied", probe.isAvailable)
-        out += entry("Charger voltage (V)", probe.chargerVoltageV())
-        out += entry("Charger current (mA)", probe.chargerCurrentMa())
-        out += entry("Full capacity (mAh)", probe.fullCapacityMah())
-        out += entry("Design capacity (mAh)", probe.designCapacityMah())
-        out += entry("Cycle count (sysfs)", probe.cycleCount())
-        out += DiagnosticEntry("Charge protocol", probe.chargeProtocol().label, true)
+        out += DiagnosticEntry("sysfs legível", if (probe.isAvailable) "yes" else "denied", probe.isAvailable)
+        out += entry("Voltagem do carregador (V)", probe.chargerVoltageV())
+        out += entry("Corrente do carregador (mA)", probe.chargerCurrentMa())
+        out += entry("Capacidade total (mAh)", probe.fullCapacityMah())
+        out += entry("Capacidade de projeto (mAh)", probe.designCapacityMah())
+        out += entry("Contagem de ciclos (sysfs)", probe.cycleCount())
+        out += DiagnosticEntry("Protocolo de carga", probe.chargeProtocol().label, true)
 
         return out
     }

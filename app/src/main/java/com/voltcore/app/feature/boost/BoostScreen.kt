@@ -99,13 +99,13 @@ private fun BoostScreen(
     ) {
         Spacer(Modifier.height(8.dp))
         Text(
-            "Boost charging",
+            "Impulsionar carregamento",
             style = MaterialTheme.typography.headlineMedium,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground,
         )
         Text(
-            "Frees up power the phone is spending on itself, then measures what changed.",
+            "Libera energia que o celular gasta consigo mesmo e mede o que mudou.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -124,7 +124,7 @@ private fun BoostScreen(
                 ) {
                     Icon(VoltIcons.Boost, null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
-                    Text("Start boost", fontWeight = FontWeight.SemiBold)
+                    Text("Iniciar impulso", fontWeight = FontWeight.SemiBold)
                 }
             }
 
@@ -136,16 +136,16 @@ private fun BoostScreen(
                         onClick = onDismiss,
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier.weight(1f),
-                    ) { Text("Done") }
+                    ) { Text("Concluído") }
                     TextButton(onClick = onRestore, modifier = Modifier.weight(1f)) {
-                        Text("Resume apps")
+                        Text("Retomar apps")
                     }
                 }
             }
 
             else -> {
                 Text(
-                    state.message ?: "Working…",
+                    state.message ?: "Trabalhando…",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
@@ -156,7 +156,7 @@ private fun BoostScreen(
         if (state.actions.isNotEmpty()) {
             Spacer(Modifier.height(14.dp))
             GlassCard {
-                SectionLabel("What VoltCore did")
+                SectionLabel("O que o VoltCore fez")
                 Spacer(Modifier.height(8.dp))
                 state.actions.forEach { ActionRow(it) }
             }
@@ -250,7 +250,7 @@ private fun BoostDial(state: BoostState, running: Boolean) {
                         color = accent,
                     )
                     Text(
-                        "mA change",
+                        "variação em mA",
                         style = VoltText.unit,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -279,13 +279,13 @@ private fun ResultCard(state: BoostState) {
     }
 
     GlassCard(accent = accent) {
-        SectionLabel("Measured result")
+        SectionLabel("Resultado medido")
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            MetricColumn("Before", Fmt.current(state.baselineMa), "mA")
-            MetricColumn("After", Fmt.current(state.resultMa), "mA")
+            MetricColumn("Antes", Fmt.current(state.baselineMa), "mA")
+            MetricColumn("Depois", Fmt.current(state.resultMa), "mA")
             MetricColumn(
-                "Change",
+                "Variação",
                 gain?.let { (if (it > 0) "+" else "") + Fmt.current(it) },
                 "mA",
                 accent,
@@ -302,20 +302,20 @@ private fun ResultCard(state: BoostState) {
 
 private fun verdict(state: BoostState): String {
     val gain = state.gainMa
-        ?: return "Could not read charging current on this device, so there is nothing to compare."
+        ?: return "Não foi possível ler a corrente de carregamento neste aparelho, então não há nada para comparar."
     val pct = state.gainPercent
     return when {
         gain > 20f && pct != null ->
-            "Charging current rose by ${Fmt.current(gain)} mA " +
+            "A corrente de carregamento aumentou em ${Fmt.current(gain)} mA " +
                 "(${String.format(java.util.Locale.US, "%.0f", pct)}%). " +
-                "${state.appsFrozen} app(s) stopped competing for power."
-        gain > 20f -> "Charging current rose by ${Fmt.current(gain)} mA."
+                "${state.appsFrozen} app(s) pararam de disputar energia."
+        gain > 20f -> "A corrente de carregamento aumentou em ${Fmt.current(gain)} mA."
         gain < -20f ->
-            "Current actually fell. That usually means the battery is nearly full and " +
-                "the charger is tapering on purpose, not that the boost failed."
+            "A corrente na verdade caiu. Isso geralmente significa que a bateria está quase cheia e " +
+                "o carregador está reduzindo propositalmente, não que o impulso falhou."
         else ->
-            "No meaningful change. Nothing significant was drawing power in the " +
-                "background, which is a good sign rather than a failure."
+            "Nenhuma mudança relevante. Nada significativo consumia energia em " +
+                "segundo plano, o que é um bom sinal em vez de uma falha."
     }
 }
 
@@ -380,16 +380,16 @@ private fun ActionRow(action: BoostAction) {
 @Composable
 private fun HonestyCard() {
     GlassCard {
-        SectionLabel("How this works")
+        SectionLabel("Como isso funciona")
         Spacer(Modifier.height(6.dp))
         Text(
-            "No app can raise the current your charger delivers — that is negotiated " +
-                "between the charger and the phone's charging chip, and Android exposes " +
-                "no way to change it.\n\n" +
-                "What VoltCore can do is cut what the phone spends on itself. Every " +
-                "milliamp a background app is not using ends up in the battery instead. " +
-                "So it measures your real charging current, stops the apps you picked, " +
-                "and measures again — including when the answer is no change.",
+            "Nenhum app pode aumentar a corrente que seu carregador entrega — isso é negociado " +
+                "entre o carregador e o chip de carregamento do celular, e o Android não expõe " +
+                "nenhuma forma de alterá-la.\n\n" +
+                "O que o VoltCore pode fazer é cortar o que o celular gasta consigo mesmo. Cada " +
+                "miliampère que um app em segundo plano não usa vai para a bateria. " +
+                "Ele mede sua corrente real de carregamento, para os apps que você escolheu " +
+                "e mede novamente — inclusive quando a resposta é nenhuma mudança.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

@@ -60,7 +60,7 @@ class BoostTileService : TileService() {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             tile.subtitle = when {
-                snapshot == null -> "Tap to open"
+                snapshot == null -> "Toque para abrir"
                 snapshot.status.isCharging -> {
                     val current = Fmt.current(snapshot.currentMa)
                     if (current != null) {

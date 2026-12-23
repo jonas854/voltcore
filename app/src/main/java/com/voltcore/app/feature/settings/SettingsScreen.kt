@@ -73,7 +73,7 @@ fun SettingsRoute(graph: AppGraph) {
         item {
             Spacer(Modifier.height(8.dp))
             Text(
-                "Settings",
+                "Configurações",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -82,11 +82,11 @@ fun SettingsRoute(graph: AppGraph) {
 
         item {
             GlassCard {
-                SectionLabel("Live monitor")
+                SectionLabel("Monitor ao vivo")
                 Spacer(Modifier.height(4.dp))
                 SettingSwitch(
-                    "Show ongoing notification",
-                    "A live readout of current, voltage and temperature in the shade.",
+                    "Mostrar notificação contínua",
+                    "Uma leitura ao vivo de corrente, voltagem e temperatura na barra de notificações.",
                     settings.monitorEnabled,
                 ) { on ->
                     scope.launch {
@@ -95,12 +95,12 @@ fun SettingsRoute(graph: AppGraph) {
                     }
                 }
                 SettingSwitch(
-                    "Only while charging",
-                    "Stops the service when you unplug, so it costs nothing on battery.",
+                    "Somente enquanto carrega",
+                    "Interrompe o serviço ao desconectar, sem consumir bateria.",
                     settings.monitorOnlyWhileCharging,
                 ) { on -> scope.launch { prefs.setMonitorOnlyWhileCharging(on) } }
                 SettingSlider(
-                    title = "Refresh rate",
+                    title = "Taxa de atualização",
                     valueLabel = "${settings.sampleIntervalMs} ms",
                     value = settings.sampleIntervalMs.toFloat(),
                     range = 250f..5000f,
@@ -111,23 +111,23 @@ fun SettingsRoute(graph: AppGraph) {
 
         item {
             GlassCard {
-                SectionLabel("Alerts")
+                SectionLabel("Alertas")
                 Spacer(Modifier.height(4.dp))
                 SettingSwitch(
-                    "Full charge",
-                    "Tells you when it hits 100%.",
+                    "Carga completa",
+                    "Avisa quando atingir 100%.",
                     settings.alertOnFull,
                 ) { on -> scope.launch { prefs.setAlertOnFull(on) } }
 
                 SettingSwitch(
-                    "Charge limit alarm",
-                    "Alerts at a set level. VoltCore cannot stop the charger itself — " +
-                        "no Android app can — so this is a reminder to unplug.",
+                    "Alarme de limite de carga",
+                    "Alerta em um nível definido. O VoltCore não consegue parar o carregador — " +
+                        "nenhum app Android consegue — então é um lembrete para desconectar.",
                     settings.chargeLimitEnabled,
                 ) { on -> scope.launch { prefs.setChargeLimitEnabled(on) } }
                 if (settings.chargeLimitEnabled) {
                     SettingSlider(
-                        title = "Limit",
+                        title = "Limite",
                         valueLabel = "${settings.chargeLimitPercent}%",
                         value = settings.chargeLimitPercent.toFloat(),
                         range = 50f..100f,
@@ -136,13 +136,13 @@ fun SettingsRoute(graph: AppGraph) {
                 }
 
                 SettingSwitch(
-                    "Overheating",
-                    "Warns when the battery gets dangerously warm.",
+                    "Superaquecimento",
+                    "Avisa quando a bateria ficar perigosamente quente.",
                     settings.alertOnOverheat,
                 ) { on -> scope.launch { prefs.setAlertOnOverheat(on) } }
                 if (settings.alertOnOverheat) {
                     SettingSlider(
-                        title = "Threshold",
+                        title = "Limiar",
                         valueLabel = "${settings.overheatThresholdC} °C",
                         value = settings.overheatThresholdC.toFloat(),
                         range = 35f..60f,
@@ -151,13 +151,13 @@ fun SettingsRoute(graph: AppGraph) {
                 }
 
                 SettingSwitch(
-                    "Low battery",
-                    "Warns before you run out.",
+                    "Bateria fraca",
+                    "Avisa antes de a bateria acabar.",
                     settings.alertOnLowBattery,
                 ) { on -> scope.launch { prefs.setAlertOnLowBattery(on) } }
                 if (settings.alertOnLowBattery) {
                     SettingSlider(
-                        title = "Warn at",
+                        title = "Avisar em",
                         valueLabel = "${settings.lowBatteryPercent}%",
                         value = settings.lowBatteryPercent.toFloat(),
                         range = 5f..50f,
@@ -169,26 +169,26 @@ fun SettingsRoute(graph: AppGraph) {
 
         item {
             GlassCard {
-                SectionLabel("Automatic freezing")
+                SectionLabel("Congelamento automático")
                 Spacer(Modifier.height(4.dp))
                 SettingSwitch(
-                    "Freeze when the screen is off",
-                    "Stops your selected apps after the phone has been idle a while. " +
-                        "Needs Shizuku (optional app) and an app chosen in the Apps tab.",
+                    "Congelar quando a tela estiver desligada",
+                    "Para os apps selecionados depois que o celular fica ocioso por um tempo. " +
+                        "Precisa do Shizuku (app opcional) e de um app escolhido na aba Apps.",
                     settings.freezeOnScreenOff,
                 ) { on -> scope.launch { prefs.setFreezeOnScreenOff(on) } }
                 if (settings.freezeOnScreenOff) {
                     SettingSlider(
-                        title = "Wait before freezing",
+                        title = "Aguardar antes de congelar",
                         valueLabel = "${settings.freezeDelayMinutes} min",
                         value = settings.freezeDelayMinutes.toFloat(),
                         range = 0f..60f,
                         steps = 11,
                     ) { v -> scope.launch { prefs.setFreezeDelayMinutes(v.roundToInt()) } }
                     SettingSwitch(
-                        "Resume when you unlock",
-                        "Brings those apps back so you do not find them dead later. " +
-                            "Only apps VoltCore froze automatically are resumed.",
+                        "Retomar ao desbloquear",
+                        "Traz esses apps de volta para você não encontrá-los mortos depois. " +
+                            "Somente os apps que o VoltCore congelou automaticamente são retomados.",
                         settings.unfreezeOnUnlock,
                     ) { on -> scope.launch { prefs.setUnfreezeOnUnlock(on) } }
                 }
@@ -197,23 +197,23 @@ fun SettingsRoute(graph: AppGraph) {
 
         item {
             GlassCard {
-                SectionLabel("What Boost does")
+                SectionLabel("O que o Impulso faz")
                 Spacer(Modifier.height(4.dp))
                 SettingSwitch(
-                    "Stop selected apps",
-                    "The main lever: background apps stop competing for power.",
+                    "Parar apps selecionados",
+                    "O principal fator: apps em segundo plano param de disputar energia.",
                     settings.boostFreezesApps,
                 ) { on -> scope.launch { prefs.setBoostFreezesApps(on) } }
                 SettingSwitch(
-                    "Restrict background work",
-                    "Moves those apps to the restricted App Standby bucket so the system " +
-                        "stops handing them jobs. Needs Shizuku.",
+                    "Restringir trabalho em segundo plano",
+                    "Move esses apps para o grupo restrito de espera para o sistema " +
+                        "parar de atribuir tarefas a eles. Precisa do Shizuku.",
                     settings.boostRestrictsBuckets,
                 ) { on -> scope.launch { prefs.setBoostRestrictsBuckets(on) } }
                 SettingSwitch(
-                    "Turn on Battery Saver",
-                    "Off by default: it also throttles the app you are actually using, " +
-                        "which people tend to blame on the phone.",
+                    "Ativar Economia de bateria",
+                    "Desativado por padrão: também limita o app que você está realmente usando, " +
+                        "o que as pessoas tendem a culpar no celular.",
                     settings.boostEnablesBatterySaver,
                 ) { on -> scope.launch { prefs.setBoostEnablesBatterySaver(on) } }
             }
@@ -221,22 +221,22 @@ fun SettingsRoute(graph: AppGraph) {
 
         item {
             GlassCard {
-                SectionLabel("Display")
+                SectionLabel("Tela")
                 Spacer(Modifier.height(4.dp))
                 SettingSwitch(
                     "Fahrenheit",
-                    "Show temperature in °F instead of °C.",
+                    "Mostrar a temperatura em °F em vez de °C.",
                     settings.useFahrenheit,
                 ) { on -> scope.launch { prefs.setUseFahrenheit(on) } }
                 SettingSwitch(
-                    "Material You colours",
-                    "Repaints the app from your wallpaper. Off by default because the " +
-                        "charge-speed colours are part of the readout.",
+                    "Cores Material You",
+                    "Repinta o app a partir do seu papel de parede. Desativado por padrão porque as " +
+                        "cores de velocidade de carga fazem parte da leitura.",
                     settings.dynamicColor,
                 ) { on -> scope.launch { prefs.setDynamicColor(on) } }
                 SettingSwitch(
-                    "Keep screen on",
-                    "Useful when watching a charge, but the screen itself draws power.",
+                    "Manter a tela ligada",
+                    "Útil ao acompanhar uma carga, mas a própria tela consome energia.",
                     settings.keepScreenOn,
                 ) { on -> scope.launch { prefs.setKeepScreenOn(on) } }
             }
@@ -244,25 +244,25 @@ fun SettingsRoute(graph: AppGraph) {
 
         item {
             GlassCard {
-                SectionLabel("Permissions and access")
+                SectionLabel("Permissões e acesso")
                 Spacer(Modifier.height(4.dp))
                 ActionRow(
-                    "Battery Saver without Shizuku",
-                    "Lets Boost turn on Battery Saver. Run once from a computer (tap to " +
-                        "copy): $SECURE_SETTINGS_GRANT",
+                    "Economia de bateria sem Shizuku",
+                    "Permite que o Impulso ative a Economia de bateria. Execute uma vez em um computador (toque para " +
+                        "copiar): $SECURE_SETTINGS_GRANT",
                 ) {
                     context.getSystemService(ClipboardManager::class.java)
                         ?.setPrimaryClip(ClipData.newPlainText("adb command", SECURE_SETTINGS_GRANT))
                 }
                 ActionRow(
-                    "Shizuku (optional)",
-                    "Not needed for anything except Pause, Disable and restricting " +
-                        "background work — Android keeps those for system tools. Everything " +
-                        "else in VoltCore works without it.",
+                    "Shizuku (opcional)",
+                    "Não é necessário para nada exceto Pausar, Desativar e restringir " +
+                        "o trabalho em segundo plano — o Android reserva isso para ferramentas do sistema. Todo o resto " +
+                        "no VoltCore funciona sem ele.",
                 ) { graph.privilege.openShizuku() }
                 ActionRow(
-                    "Usage access",
-                    "Lets VoltCore sort apps by how much you actually use them.",
+                    "Acesso ao uso",
+                    "Permite que o VoltCore ordene os apps por quanto você realmente os usa.",
                 ) {
                     runCatching {
                         context.startActivity(
@@ -272,8 +272,8 @@ fun SettingsRoute(graph: AppGraph) {
                     }
                 }
                 ActionRow(
-                    "Battery optimisation",
-                    "Exempt VoltCore so Android does not kill the live monitor.",
+                    "Otimização de bateria",
+                    "Isente o VoltCore para o Android não encerrar o monitor ao vivo.",
                 ) {
                     runCatching {
                         context.startActivity(
@@ -283,8 +283,8 @@ fun SettingsRoute(graph: AppGraph) {
                     }
                 }
                 ActionRow(
-                    "Notifications",
-                    "Required for the live readout and every alert.",
+                    "Notificações",
+                    "Necessário para a leitura ao vivo e todos os alertas.",
                 ) {
                     runCatching {
                         context.startActivity(
@@ -299,24 +299,24 @@ fun SettingsRoute(graph: AppGraph) {
 
         item {
             GlassCard {
-                SectionLabel("Battery capacity")
+                SectionLabel("Capacidade da bateria")
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Needed for the decimal battery percentage. Your phone reports level " +
-                        "only as a whole number and offers no charge counter, so VoltCore " +
-                        "places you inside the current percent by measuring how much " +
-                        "charge has flowed — which needs to know the battery's size.\n\n" +
-                        "Enter the figure from your phone's spec sheet, or leave it on " +
-                        "Auto and VoltCore works it out from how much charge passes " +
-                        "between two whole-percent steps.",
+                    "Necessário para a porcentagem decimal da bateria. Seu celular informa o nível " +
+                        "somente como número inteiro e não oferece contador de carga, então o VoltCore " +
+                        "posiciona você dentro da porcentagem atual medindo quanto " +
+                        "de carga passou — o que exige saber o tamanho da bateria.\n\n" +
+                        "Insira o valor da ficha técnica do seu celular ou deixe em " +
+                        "Automático e o VoltCore calcula a partir de quanta carga passa " +
+                        "entre dois passos de porcentagem inteira.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 SettingSlider(
-                    title = "Capacity",
+                    title = "Capacidade",
                     valueLabel = if (settings.batteryCapacityMah <= 0) {
                         val learned = settings.learnedCapacityMah
-                        if (learned > 0f) "Auto (${learned.roundToInt()} mAh)" else "Auto"
+                        if (learned > 0f) "Automático (${learned.roundToInt()} mAh)" else "Automático"
                     } else {
                         "${settings.batteryCapacityMah} mAh"
                     },
@@ -332,14 +332,14 @@ fun SettingsRoute(graph: AppGraph) {
 
         item {
             GlassCard {
-                SectionLabel("Current calibration")
+                SectionLabel("Calibração de corrente")
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "Android documents the current sensor as microamps, positive while " +
-                        "charging, but a good number of manufacturers invert the sign or " +
-                        "report milliamps. VoltCore works out which by watching readings " +
-                        "whose direction it already knows. Override it here if the " +
-                        "reading looks wrong.",
+                    "O Android documenta o sensor de corrente como microamperes, positivo enquanto " +
+                        "carrega, mas muitos fabricantes invertem o sinal ou " +
+                        "informam miliampères. O VoltCore descobre qual é observando leituras " +
+                        "cuja direção ele já conhece. Corrija aqui se a " +
+                        "leitura parecer errada.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -352,7 +352,7 @@ fun SettingsRoute(graph: AppGraph) {
                 }
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    "Detected: " + describeCalibration(settings),
+                    "Detectado: " + describeCalibration(settings),
                     style = VoltText.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -363,9 +363,9 @@ fun SettingsRoute(graph: AppGraph) {
 
         item {
             GlassCard {
-                SectionLabel("Data")
+                SectionLabel("Dados")
                 Spacer(Modifier.height(4.dp))
-                ActionRow("Clear history", "Deletes all recorded samples and sessions.") {
+                ActionRow("Limpar histórico", "Exclui todas as amostras e sessões registradas.") {
                     scope.launch { graph.history.clearAll() }
                 }
             }
@@ -373,7 +373,7 @@ fun SettingsRoute(graph: AppGraph) {
 
         item {
             GlassCard {
-                SectionLabel("About")
+                SectionLabel("Sobre")
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     ArMonogram(size = 44.dp)
@@ -386,7 +386,7 @@ fun SettingsRoute(graph: AppGraph) {
                             color = MaterialTheme.colorScheme.onSurface,
                         )
                         Text(
-                            "Version ${BuildConfig.VERSION_NAME}  ·  by AR",
+                            "Versão ${BuildConfig.VERSION_NAME}  ·  por AR",
                             style = VoltText.caption,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -394,11 +394,11 @@ fun SettingsRoute(graph: AppGraph) {
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    "Readings come from the Android battery API and, where the kernel " +
-                        "allows it, directly from /sys/class/power_supply — which is how " +
-                        "VoltCore can show charger voltage and the negotiated USB PD or " +
-                        "Quick Charge profile. Anything a device does not report is shown " +
-                        "as a dash rather than a made-up zero.",
+                    "As leituras vêm da API de bateria do Android e, quando o kernel " +
+                        "permite, diretamente de /sys/class/power_supply — é assim que " +
+                        "o VoltCore mostra a voltagem do carregador e o USB PD negociado ou " +
+                        "o perfil Quick Charge. O que um aparelho não informa é mostrado " +
+                        "como um traço, em vez de um zero inventado.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -437,22 +437,22 @@ private fun DataSourcesCard() {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f)) {
-                SectionLabel("Device data sources")
+                SectionLabel("Fontes de dados do aparelho")
                 Spacer(Modifier.height(4.dp))
                 val ok = entries.count { it.available }
                 Text(
                     if (entries.isEmpty()) {
-                        "Probing…"
+                        "Verificando…"
                     } else {
-                        "$ok of ${entries.size} available on this device. " +
-                            "Anything unavailable shows as a dash rather than a guess."
+                        "$ok de ${entries.size} disponíveis neste aparelho. " +
+                            "O que não está disponível aparece como um traço, não como um chute."
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Text(
-                if (expanded) "Hide" else "Show",
+                if (expanded) "Ocultar" else "Mostrar",
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -570,7 +570,7 @@ private fun ActionRow(title: String, subtitle: String, onClick: () -> Unit) {
             )
         }
         Text(
-            "Open",
+            "Abrir",
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
         )
@@ -601,18 +601,18 @@ private fun ChoiceRow(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 private fun CalibrationMode.readable(): String = when (this) {
-    CalibrationMode.AUTO -> "Detect automatically"
-    CalibrationMode.MICRO_AMPS -> "Microamps"
-    CalibrationMode.MICRO_AMPS_INVERTED -> "Microamps, inverted sign"
-    CalibrationMode.MILLI_AMPS -> "Milliamps"
-    CalibrationMode.MILLI_AMPS_INVERTED -> "Milliamps, inverted sign"
+    CalibrationMode.AUTO -> "Detectar automaticamente"
+    CalibrationMode.MICRO_AMPS -> "Microamperes"
+    CalibrationMode.MICRO_AMPS_INVERTED -> "Microamperes, sinal invertido"
+    CalibrationMode.MILLI_AMPS -> "Miliamperes"
+    CalibrationMode.MILLI_AMPS_INVERTED -> "Miliamperes, sinal invertido"
 }
 
 private fun describeCalibration(settings: VoltSettings): String {
     val c = settings.calibration
-    if (!c.confident) return "still learning — plug in the charger for a few seconds"
+    if (!c.confident) return "ainda aprendendo — conecte o carregador por alguns segundos"
     val units = if (c.milliAmpUnits) "milliamps" else "microamps"
-    val sign = if (c.signFlipped) ", sign inverted" else ""
+    val sign = if (c.signFlipped) ", sinal invertido" else ""
     return "$units$sign"
 }
 

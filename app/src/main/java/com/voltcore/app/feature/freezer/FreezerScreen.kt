@@ -108,14 +108,14 @@ private fun FreezerScreen(
             item {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "App freezer",
+                    "Congelar apps",
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
                 Text(
-                    "Pick the apps that drain the battery in the background. " +
-                        "VoltCore keeps them stopped until you resume them.",
+                    "Escolha os apps que drenam a bateria em segundo plano. " +
+                        "O VoltCore os mantém parados até você retomá-los.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -156,7 +156,7 @@ private fun FreezerScreen(
                 OutlinedTextField(
                     value = state.query,
                     onValueChange = { state.query = it },
-                    placeholder = { Text("Search apps") },
+                    placeholder = { Text("Pesquisar apps") },
                     singleLine = true,
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth(),
@@ -172,7 +172,7 @@ private fun FreezerScreen(
                     SectionLabel("${visible.size} apps")
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "Show system",
+                            "Mostrar sistema",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -217,36 +217,36 @@ private fun PrivilegeCard(
     val (accent, title, body, action) = when {
         state.shizukuPermission -> Quad(
             colors.good,
-            "Shizuku connected",
-            "VoltCore can pause and resume apps instantly, with no root and no effect on " +
-                "banking apps or Play Integrity.",
+            "Shizuku conectado",
+            "O VoltCore pode pausar e retomar apps instantaneamente, sem root e sem afetar " +
+                "apps bancários ou o Play Integrity.",
             null,
         )
 
         state.shizukuRunning && !state.shizukuPermission -> Quad(
             colors.warn,
-            "Shizuku needs permission",
-            "Shizuku is running. Grant VoltCore access to let it pause apps.",
-            "Grant permission",
+            "O Shizuku precisa de permissão",
+            "O Shizuku está em execução. Conceda acesso ao VoltCore para pausar apps.",
+            "Conceder permissão",
         )
 
         state.accessibilityEnabled -> Quad(
             colors.good,
-            "Force stop ready — no Shizuku needed",
-            "VoltCore stops your chosen apps by pressing Force stop in Settings for you, so " +
-                "the screen flicks through them for a moment. Apps can start again when " +
-                "something wakes them. Pause and Disable need Shizuku, which is optional.",
+            "Parada forçada pronta — sem Shizuku",
+            "O VoltCore para os apps escolhidos pressionando Parada forçada nas Configurações por você, então " +
+                "a tela passa por eles por um momento. Os apps podem iniciar novamente quando " +
+                "algo os despertar. Pausar e Desativar precisam do Shizuku, que é opcional.",
             null,
         )
 
         else -> Quad(
             colors.warn,
-            "Turn on the force-stop helper",
-            "Android does not let one app stop another. Turn on AR VoltCore in " +
-                "Accessibility and it presses Force stop for you — no other app needed. " +
-                "If Android says the setting is restricted, open AR VoltCore's App info, tap " +
-                "⋮ → Allow restricted settings, and try again.",
-            "Open Accessibility settings",
+            "Ative o auxiliar de parada forçada",
+            "O Android não permite que um app pare outro. Ative o AR VoltCore em " +
+                "Acessibilidade e ele pressiona Parada forçada por você — nenhum outro app é necessário. " +
+                "Se o Android disser que a configuração é restrita, abra as Informações do app do AR VoltCore, toque em " +
+                "⋮ → Permitir configurações restritas e tente novamente.",
+            "Abrir configurações de acessibilidade",
         )
     }
 
@@ -294,7 +294,7 @@ private fun MethodPicker(
     onChange: (FreezeMethod) -> Unit,
 ) {
     GlassCard {
-        SectionLabel("What should happen")
+        SectionLabel("O que deve acontecer")
         Spacer(Modifier.height(8.dp))
         FreezeMethod.entries.forEach { entry ->
             val enabled = entry == FreezeMethod.FORCE_STOP || privilege.canPause
@@ -343,7 +343,7 @@ private fun MethodRow(
                 },
             )
             Text(
-                if (enabled) method.description else "Needs Shizuku (optional app)",
+                if (enabled) method.description else "Precisa do Shizuku (app opcional)",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -374,14 +374,14 @@ private fun ActionBar(
                 )
                 Spacer(Modifier.width(8.dp))
             }
-            Text(if (selectedCount > 0) "Freeze $selectedCount" else "Freeze")
+            Text(if (selectedCount > 0) "Congelar $selectedCount" else "Congelar")
         }
         TextButton(
             onClick = onUnfreeze,
             enabled = !busy && canAct,
             modifier = Modifier.weight(1f),
         ) {
-            Text("Resume all")
+            Text("Retomar tudo")
         }
     }
 }
@@ -419,9 +419,9 @@ private fun AppRow(app: InstalledApp, checked: Boolean, onToggle: () -> Unit) {
             }
             Spacer(Modifier.width(8.dp))
             when {
-                app.isProtected -> Badge("Protected", colors.trickle)
-                app.isSuspended -> Badge("Paused", colors.slow)
-                !app.isEnabled -> Badge("Disabled", colors.danger)
+                app.isProtected -> Badge("Protegido", colors.trickle)
+                app.isSuspended -> Badge("Pausado", colors.slow)
+                !app.isEnabled -> Badge("Desativado", colors.danger)
                 else -> Checkbox(
                     checked = checked,
                     onCheckedChange = { onToggle() },

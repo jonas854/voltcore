@@ -30,7 +30,7 @@ import kotlin.math.roundToInt
  * Battery used per day, one bar per day.
  *
  * A day with no readings at all is drawn as a small hollow marker rather than a zero-height
- * bar: "nothing was recorded" and "nothing was used" are different claims, and a flat bar
+ * bar: "nada foi registrado" and "nada foi usado" are different claims, and a flat bar
  * would make the first look like the second.
  */
 @Composable

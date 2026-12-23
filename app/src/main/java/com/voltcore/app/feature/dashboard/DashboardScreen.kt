@@ -126,11 +126,11 @@ private fun Header(snapshot: BatterySnapshot, accent: Color) {
 }
 
 private fun statusLine(s: BatterySnapshot): String = when (s.status) {
-    ChargeStatus.CHARGING -> "Charging over ${s.plug.label.lowercase()}"
-    ChargeStatus.FULL -> "Fully charged"
-    ChargeStatus.NOT_CHARGING -> "Plugged in, not charging"
-    ChargeStatus.DISCHARGING -> "On battery"
-    ChargeStatus.UNKNOWN -> "Reading battery…"
+    ChargeStatus.CHARGING -> "Carregando via ${s.plug.label.lowercase()}"
+    ChargeStatus.FULL -> "Carga completa"
+    ChargeStatus.NOT_CHARGING -> "Conectado, sem carregar"
+    ChargeStatus.DISCHARGING -> "Na bateria"
+    ChargeStatus.UNKNOWN -> "Lendo a bateria…"
 }
 
 @Composable
@@ -180,7 +180,7 @@ private fun HeroRing(snapshot: BatterySnapshot, accent: Color) {
                         buildString {
                             append(Fmt.level(snapshot.levelPrecise, snapshot.levelPercent))
                             append('%')
-                            if (snapshot.levelIsEstimated) append(" est.")
+                            if (snapshot.levelIsEstimated) append(" (estimado)")
                         },
                     ).joinToString("  ·  "),
                     style = MaterialTheme.typography.bodyMedium,
@@ -197,14 +197,14 @@ private fun LiveStats(snapshot: BatterySnapshot, accent: Color, settings: VoltSe
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatTile(
-                label = if (snapshot.levelIsEstimated) "Level (est.)" else "Battery level",
+                label = if (snapshot.levelIsEstimated) "Nível (estimado)" else "Nível da bateria",
                 value = Fmt.level(snapshot.levelPrecise, snapshot.levelPercent),
                 unit = "%",
                 accent = accent,
                 modifier = Modifier.weight(1f),
             )
             StatTile(
-                label = "Health",
+                label = "Saúde",
                 value = snapshot.healthPercent?.toString(),
                 unit = "%",
                 accent = snapshot.healthPercent?.let { healthColor(it, colors) } ?: accent,
@@ -213,14 +213,14 @@ private fun LiveStats(snapshot: BatterySnapshot, accent: Color, settings: VoltSe
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatTile(
-                label = "Voltage",
+                label = "Voltagem",
                 value = Fmt.volts(snapshot.voltageV),
                 unit = "V",
                 accent = accent,
                 modifier = Modifier.weight(1f),
             )
             StatTile(
-                label = "Temperature",
+                label = "Temperatura",
                 value = Fmt.temperature(snapshot.temperatureC, settings.useFahrenheit),
                 unit = Fmt.temperatureUnit(settings.useFahrenheit),
                 accent = tempColor(snapshot.temperatureC, colors),
@@ -229,14 +229,14 @@ private fun LiveStats(snapshot: BatterySnapshot, accent: Color, settings: VoltSe
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatTile(
-                label = "Battery power",
+                label = "Potência da bateria",
                 value = Fmt.watts(snapshot.batteryPowerW),
                 unit = "W",
                 accent = accent,
                 modifier = Modifier.weight(1f),
             )
             StatTile(
-                label = "Charge left",
+                label = "Carga restante",
                 value = Fmt.mah(snapshot.chargeCounterMah),
                 unit = "mAh",
                 accent = accent,
@@ -256,22 +256,22 @@ private fun ChargerCard(snapshot: BatterySnapshot, accent: Color) {
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SectionLabel("Charger")
+            SectionLabel("Carregador")
             if (snapshot.protocol != ChargeProtocol.UNKNOWN) {
                 Badge(snapshot.protocol.label, accent)
             }
         }
         Spacer(Modifier.height(6.dp))
-        DetailRow("Input voltage", Fmt.volts(snapshot.chargerVoltageV)?.let { "$it V" })
-        DetailRow("Input current", Fmt.current(snapshot.chargerCurrentMa)?.let {
+        DetailRow("Voltagem de entrada", Fmt.volts(snapshot.chargerVoltageV)?.let { "$it V" })
+        DetailRow("Corrente de entrada", Fmt.current(snapshot.chargerCurrentMa)?.let {
             "$it ${Fmt.currentUnit(snapshot.chargerCurrentMa)}"
         })
         DetailRow(
-            "Input power",
+            "Potência de entrada",
             Fmt.watts(snapshot.inputPowerW)?.let { "$it W" },
             valueColor = accent,
         )
-        DetailRow("Source", snapshot.plug.label)
+        DetailRow("Fonte", snapshot.plug.label)
     }
 }
 
@@ -279,24 +279,24 @@ private fun ChargerCard(snapshot: BatterySnapshot, accent: Color) {
 private fun HealthCard(snapshot: BatterySnapshot) {
     val colors = VoltTheme.colors
     GlassCard {
-        SectionLabel("Battery health")
+        SectionLabel("Saúde da bateria")
         Spacer(Modifier.height(6.dp))
         DetailRow(
-            "Capacity now",
+            "Capacidade atual",
             Fmt.mah(snapshot.fullCapacityMah)?.let { "$it mAh" },
         )
         DetailRow(
-            "Design capacity",
+            "Capacidade de projeto",
             Fmt.mah(snapshot.designCapacityMah)?.let { "$it mAh" },
         )
         DetailRow(
-            "Health",
+            "Saúde",
             snapshot.healthPercent?.let { "$it%" },
             valueColor = snapshot.healthPercent?.let { healthColor(it, colors) },
         )
-        DetailRow("Charge cycles", snapshot.cycleCount?.toString())
-        DetailRow("Condition", snapshot.health.label)
-        DetailRow("Technology", snapshot.technology)
+        DetailRow("Ciclos de carga", snapshot.cycleCount?.toString())
+        DetailRow("Condição", snapshot.health.label)
+        DetailRow("Tecnologia", snapshot.technology)
     }
 }
 

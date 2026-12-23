@@ -10,16 +10,16 @@ package com.voltcore.app.core.privileged
  */
 enum class PrivilegeTier(val label: String, val rank: Int) {
     /** Nothing available; the app can only report, not act. */
-    NONE("Not available", 0),
+    NONE("Indisponível", 0),
 
     /** Deep-link the user into Settings and let them tap Force stop themselves. */
     MANUAL("Manual", 1),
 
     /** Drive the Settings UI on the user's behalf. Slow and OEM-fragile. */
-    ACCESSIBILITY("Accessibility", 2),
+    ACCESSIBILITY("Acessibilidade", 2),
 
     /** Set once over ADB; can suspend packages via DevicePolicyManager. */
-    DEVICE_OWNER("Device owner", 3),
+    DEVICE_OWNER("Proprietário do aparelho", 3),
 
     /** Shell-UID access brokered by Shizuku. No root, no system modification. */
     SHIZUKU("Shizuku", 4),
@@ -35,8 +35,8 @@ enum class FreezeMethod(val label: String, val description: String) {
      * a one-shot cleanup rather than a lasting pause.
      */
     FORCE_STOP(
-        "Force stop",
-        "Kills the app right now. It can restart when something wakes it.",
+        "Parada forçada",
+        "Encerra o app agora. Ele pode reiniciar quando algo o despertar.",
     ),
 
     /**
@@ -44,16 +44,16 @@ enum class FreezeMethod(val label: String, val description: String) {
      * launcher greys it out. This is the closest thing to a true pause.
      */
     SUSPEND(
-        "Pause",
-        "Stops the app and keeps it stopped until you resume it. Notifications stop too.",
+        "Pausar",
+        "Para o app e o mantém parado até você retomá-lo. As notificações também param.",
     ),
 
     /**
      * Disables the package outright. Strongest, and the app disappears from the launcher.
      */
     DISABLE(
-        "Disable",
-        "Hides the app completely until you re-enable it. Strongest option.",
+        "Desativar",
+        "Oculta o app completamente até você reativá-lo. Opção mais forte.",
     ),
 }
 

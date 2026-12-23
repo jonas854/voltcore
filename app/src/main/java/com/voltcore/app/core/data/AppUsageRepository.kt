@@ -250,13 +250,13 @@ class AppUsageRepository(
 
     private fun systemUidLabel(uid: Int): String = when (uid) {
         0 -> "Android (root)"
-        1000 -> "Android system"
-        1001 -> "Telephony"
+        1000 -> "Sistema Android"
+        1001 -> "Telefonia"
         1002 -> "Bluetooth"
         1010 -> "Wi-Fi"
-        1013 -> "Media server"
+        1013 -> "Servidor de mídia"
         1027 -> "NFC"
-        1041 -> "Audio server"
+        1041 -> "Servidor de áudio"
         else -> "UID $uid"
     }
 
@@ -320,22 +320,22 @@ class AppUsageRepository(
 
         /** Names for the unattributed remainder of each component. */
         val COMPONENT_LABELS = mapOf(
-            "screen" to "Screen",
+            "screen" to "Tela",
             "cpu" to "CPU",
             "bluetooth" to "Bluetooth",
-            "camera" to "Camera",
-            "audio" to "Audio",
-            "video" to "Video",
-            "flashlight" to "Flashlight",
-            "mobile_radio" to "Mobile network",
-            "sensors" to "Sensors",
+            "camera" to "Câmera",
+            "audio" to "Áudio",
+            "video" to "Vídeo",
+            "flashlight" to "Lanterna",
+            "mobile_radio" to "Rede móvel",
+            "sensors" to "Sensores",
             "gnss" to "GPS",
             "wifi" to "Wi-Fi",
-            "wakelock" to "Wake locks",
-            "memory" to "Memory",
-            "phone" to "Phone calls",
-            "ambient_display" to "Always-on display",
-            "idle" to "Idle",
+            "wakelock" to "Bloqueios de ativação",
+            "memory" to "Memória",
+            "phone" to "Chamadas telefônicas",
+            "ambient_display" to "Tela sempre ativa",
+            "idle" to "Ocioso",
         )
     }
 }

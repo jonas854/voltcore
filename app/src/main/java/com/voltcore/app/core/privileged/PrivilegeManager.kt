@@ -98,17 +98,17 @@ class PrivilegeManager(private val context: Context) {
                 PrivilegeResult.Success
             } else {
                 PrivilegeResult.Unsupported(
-                    "Only Force stop works without Shizuku. Set up Shizuku to pause apps.",
+                    "Somente a Parada forçada funciona sem Shizuku. Configure o Shizuku para pausar apps.",
                 )
             }
         }
 
-        return PrivilegeResult.Unsupported("Set up Shizuku or the accessibility helper first.")
+        return PrivilegeResult.Unsupported("Configure primeiro o Shizuku ou o auxiliar de acessibilidade.")
     }
 
     suspend fun unfreeze(packageName: String, method: FreezeMethod): PrivilegeResult {
         val backend = activeBackend()
-            ?: return PrivilegeResult.Unsupported("Shizuku is required to undo this.")
+            ?: return PrivilegeResult.Unsupported("O Shizuku é necessário para desfazer isso.")
         return when (method) {
             FreezeMethod.FORCE_STOP -> PrivilegeResult.Success
             FreezeMethod.SUSPEND -> backend.setSuspended(packageName, false)
@@ -146,12 +146,12 @@ class PrivilegeManager(private val context: Context) {
     suspend fun putGlobalSetting(key: String, value: String): PrivilegeResult {
         activeBackend()?.let { return it.putGlobalSetting(key, value) }
         if (!canWriteSecureSettings()) {
-            return PrivilegeResult.Unsupported("Needs the one-time USB permission.")
+            return PrivilegeResult.Unsupported("Precisa da permissão única via USB.")
         }
         val written = runCatching {
             Settings.Global.putString(context.contentResolver, key, value)
         }.getOrDefault(false)
-        return if (written) PrivilegeResult.Success else PrivilegeResult.Failed("Android refused.")
+        return if (written) PrivilegeResult.Success else PrivilegeResult.Failed("O Android recusou.")
     }
 
     fun canWriteSecureSettings(): Boolean =

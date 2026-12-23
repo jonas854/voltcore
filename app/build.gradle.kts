@@ -22,7 +22,7 @@ android {
     }
 
     androidResources {
-        localeFilters += listOf("en")
+        localeFilters += listOf("en", "pt-rBR")
     }
 
     buildTypes {
