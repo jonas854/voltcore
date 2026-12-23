@@ -1,5 +1,17 @@
 # AR VoltCore — Android Battery Monitor & Ampere Charging Meter (Free APK, No Root)
 
+> **Fork com tradução para Português do Brasil (pt-BR)**
+>
+> Este repositório é um fork de [ABDURREHMAN629/voltcore](https://github.com/ABDURREHMAN629/voltcore).
+> A única alteração em relação ao projeto original é a **tradução completa da interface
+> para português brasileiro**: textos da tela (Energia, Histórico, Impulso, Congelar apps,
+> Configurações etc.), notificações/alertas e o arquivo
+> `app/src/main/res/values-pt-rBR/strings.xml`. Nenhuma funcionalidade foi alterada —
+> o comportamento, as medições e os recursos do app são exatamente os do projeto original.
+> O APK traduzido está na [Release v1.1.0-ptbr](https://github.com/jonas854/voltcore/releases/tag/v1.1.0-ptbr).
+>
+> _Fork of ABDURREHMAN629/voltcore with a full Brazilian Portuguese (pt-BR) translation of the UI. No functional changes._
+
 [![Download APK](https://img.shields.io/github/v/release/ABDURREHMAN629/voltcore?label=Download%20APK&style=for-the-badge)](https://github.com/ABDURREHMAN629/voltcore/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/ABDURREHMAN629/voltcore/total?style=for-the-badge)](https://github.com/ABDURREHMAN629/voltcore/releases)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#installing-the-apk)
