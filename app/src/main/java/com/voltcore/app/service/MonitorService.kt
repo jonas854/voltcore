@@ -204,7 +204,7 @@ class MonitorService : LifecycleService() {
             .addAction(
                 Notification.Action.Builder(
                     null as android.graphics.drawable.Icon?,
-                    "Stop",
+                    "Parar",
                     stop,
                 ).build(),
             )

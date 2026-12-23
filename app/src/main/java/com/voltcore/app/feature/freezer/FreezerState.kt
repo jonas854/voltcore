@@ -108,11 +108,11 @@ class FreezerState(
         }
 
         message = when {
-            failures.isEmpty() -> "Froze ${selected.size} app${plural(selected.size)}."
+            failures.isEmpty() -> "${selected.size} app${plural(selected.size)} congelado${plural(selected.size)}."
             failures.size == selected.size ->
-                lastReason ?: "Could not freeze anything. Check the setup above."
-            else -> "Froze ${selected.size - failures.size}, " +
-                "${failures.size} failed. ${lastReason.orEmpty()}".trim()
+                lastReason ?: "Não foi possível congelar nada. Verifique a configuração acima."
+            else -> "Congelado${plural(selected.size - failures.size)} ${selected.size - failures.size}, " +
+                "${failures.size} falha${plural(failures.size)}. ${lastReason.orEmpty()}".trim()
         }
 
         refreshStates()
@@ -127,9 +127,9 @@ class FreezerState(
             if (graph.privilege.unfreeze(pkg, method) is PrivilegeResult.Success) restored++
         }
         message = if (restored > 0) {
-            "Resumed $restored app${plural(restored)}."
+            "$restored app${plural(restored)} retomado${plural(restored)}."
         } else {
-            "Nothing to resume."
+            "Nada para retomar."
         }
         refreshStates()
         busy = false

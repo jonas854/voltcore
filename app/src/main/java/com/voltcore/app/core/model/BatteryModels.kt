@@ -19,10 +19,10 @@ enum class ChargeStatus { CHARGING, DISCHARGING, FULL, NOT_CHARGING, UNKNOWN;
 
 /** How the device is physically connected to power. */
 enum class PlugType(val label: String) {
-    NONE("Battery"),
-    AC("AC charger"),
+    NONE("Bateria"),
+    AC("Carregador AC"),
     USB("USB"),
-    WIRELESS("Wireless"),
+    WIRELESS("Sem fio"),
     DOCK("Dock");
 
     companion object {
@@ -41,27 +41,27 @@ enum class PlugType(val label: String) {
  * expose this; [UNKNOWN] simply means the node was absent or unreadable.
  */
 enum class ChargeProtocol(val label: String) {
-    UNKNOWN("Unknown"),
+    UNKNOWN("Desconhecido"),
     SDP("USB 2.0 (SDP)"),
-    CDP("Charging port (CDP)"),
-    DCP("Standard charger (DCP)"),
+    CDP("Porta de carregamento (CDP)"),
+    DCP("Carregador padrão (DCP)"),
     QC2("Quick Charge 2.0"),
     QC3("Quick Charge 3.0"),
     QC4("Quick Charge 4+"),
     PD("USB Power Delivery"),
     PPS("USB PD PPS"),
-    WIRELESS("Wireless"),
-    PROPRIETARY("Proprietary fast charge"),
+    WIRELESS("Sem fio"),
+    PROPRIETARY("Carregamento rápido proprietário"),
 }
 
 /** Coarse speed bucket, used for colour and copy in the UI. */
 enum class ChargeSpeed(val label: String) {
-    NONE("Not charging"),
-    TRICKLE("Trickle"),
-    SLOW("Slow"),
+    NONE("Não está carregando"),
+    TRICKLE("Gotejamento"),
+    SLOW("Lento"),
     NORMAL("Normal"),
-    FAST("Fast"),
-    ULTRA("Ultra fast");
+    FAST("Rápido"),
+    ULTRA("Ultrarrápido");
 
     companion object {
         /** Buckets by delivered power, which is what the user actually feels. */
@@ -78,9 +78,9 @@ enum class ChargeSpeed(val label: String) {
 
 /** Battery health as the framework reports it. */
 enum class BatteryHealth(val label: String) {
-    UNKNOWN("Unknown"), GOOD("Good"), OVERHEAT("Overheating"),
-    DEAD("Dead"), OVER_VOLTAGE("Over voltage"), UNSPECIFIED_FAILURE("Failure"),
-    COLD("Cold");
+    UNKNOWN("Desconhecido"), GOOD("Boa"), OVERHEAT("Superaquecimento"),
+    DEAD("Morta"), OVER_VOLTAGE("Sobretensão"), UNSPECIFIED_FAILURE("Falha"),
+    COLD("Fria");
 
     companion object {
         fun fromAndroid(raw: Int): BatteryHealth = when (raw) {

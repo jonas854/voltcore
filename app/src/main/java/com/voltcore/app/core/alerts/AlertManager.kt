@@ -46,9 +46,9 @@ class AlertManager(
                 fullNotified = true
                 notify(
                     id = ID_FULL,
-                    title = "Battery full",
-                    body = "Charged to 100%. Unplugging now avoids holding the cell at " +
-                        "full voltage, which is what actually ages it.",
+                    title = "Bateria cheia",
+                    body = "Carregou até 100%. Desconectar agora evita manter a célula em " +
+                        "voltagem máxima, que é o que realmente a desgasta.",
                     urgent = true,
                 )
             }
@@ -61,9 +61,9 @@ class AlertManager(
                 limitNotified = true
                 notify(
                     id = ID_LIMIT,
-                    title = "Reached ${settings.chargeLimitPercent}%",
-                    body = "Time to unplug. VoltCore cannot stop the charger itself — " +
-                        "Android gives no app that control — so this is your cue.",
+                    title = "Atingiu ${settings.chargeLimitPercent}%",
+                    body = "Hora de desconectar. O VoltCore não consegue parar o carregador — " +
+                        "o Android não dá esse controle a nenhum app — então este é o seu sinal.",
                     urgent = true,
                 )
             }
@@ -77,9 +77,9 @@ class AlertManager(
                 overheatNotified = true
                 notify(
                     id = ID_HEAT,
-                    title = "Battery is hot: ${Fmt.temperature(temp)} °C",
-                    body = "Take the case off, stop charging, or move it out of the sun. " +
-                        "Heat degrades a battery faster than charge cycles do.",
+                    title = "Bateria quente: ${Fmt.temperature(temp)} °C",
+                    body = "Tire a capinha, pare de carregar ou tire o aparelho do sol. " +
+                        "O calor degrada uma bateria mais rápido que os ciclos de carga.",
                     urgent = true,
                 )
             }
@@ -94,8 +94,8 @@ class AlertManager(
                 lowNotified = true
                 notify(
                     id = ID_LOW,
-                    title = "Battery at ${snapshot.levelPercent}%",
-                    body = "Time to charge.",
+                    title = "Bateria em ${snapshot.levelPercent}%",
+                    body = "Hora de carregar.",
                     urgent = false,
                 )
             }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AR VoltCore</string>
+    <string name="widget_label">AR VoltCore</string>
+    <string name="tile_boost">Impulsionar carga</string>
+
+    <string name="accessibility_service_label">AR VoltCore Parada forçada</string>
+    <string name="accessibility_service_description">Usado apenas quando o Shizuku não está disponível. O VoltCore aciona o botão de Parada forçada na tela de Informações do app do sistema para os apps que você escolhe explicitamente congelar. Ele não lê nenhum outro conteúdo da tela e não envia nada para fora do aparelho.</string>
+
+    <string name="channel_monitor_name">Monitor de carregamento ao vivo</string>
+    <string name="channel_monitor_desc">A notificação contínua que mostra corrente, voltagem e temperatura.</string>
+    <string name="channel_alerts_name">Alertas de bateria</string>
+    <string name="channel_alerts_desc">Avisos de carga completa, limite de carga, superaquecimento e bateria fraca.</string>
+</resources>

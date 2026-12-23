@@ -53,11 +53,11 @@ import com.voltcore.app.ui.theme.VoltText
 import com.voltcore.app.ui.theme.VoltTheme
 
 enum class VoltTab(val label: String, val icon: ImageVector) {
-    POWER("Power", VoltIcons.Bolt),
-    HISTORY("History", VoltIcons.Pulse),
-    BOOST("Boost", VoltIcons.Boost),
+    POWER("Energia", VoltIcons.Bolt),
+    HISTORY("Histórico", VoltIcons.Pulse),
+    BOOST("Impulso", VoltIcons.Boost),
     APPS("Apps", VoltIcons.Snowflake),
-    SETTINGS("Settings", VoltIcons.Sliders),
+    SETTINGS("Configurações", VoltIcons.Sliders),
 }
 
 /**

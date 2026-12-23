@@ -81,7 +81,7 @@ class BoostEngine(
         if (_state.value.phase != BoostPhase.IDLE && _state.value.phase != BoostPhase.DONE) return
 
         val settings = prefs.settings.first()
-        _state.value = BoostState(phase = BoostPhase.BASELINE, message = "Measuring current draw…")
+        _state.value = BoostState(phase = BoostPhase.BASELINE, message = "Medindo o consumo de corrente…")
 
         val baseline = sampleCurrent(BASELINE_SAMPLES) { done ->
             _state.value = _state.value.copy(progress = done * 0.35f)
@@ -91,7 +91,7 @@ class BoostEngine(
             phase = BoostPhase.APPLYING,
             baselineMa = baseline,
             progress = 0.35f,
-            message = "Freeing up power…",
+            message = "Liberando energia…",
         )
 
         val actions = applyActions(settings)
@@ -100,7 +100,7 @@ class BoostEngine(
             actions = actions,
             progress = 0.6f,
             phase = BoostPhase.VERIFYING,
-            message = "Checking what changed…",
+            message = "Verificando o que mudou…",
         )
 
         delay(SETTLE_MS)
@@ -139,10 +139,10 @@ class BoostEngine(
             val targets = settings.frozenPackages.toList()
             when {
                 targets.isEmpty() -> actions += BoostAction(
-                    "Pause background apps",
-                    "No apps selected yet",
+                    "Pausar apps em segundo plano",
+                    "Nenhum app selecionado ainda",
                     applied = false,
-                    skippedReason = "Choose apps in the Freezer tab first.",
+                    skippedReason = "Escolha apps primeiro na aba Apps.",
                 )
 
                 else -> {
@@ -159,11 +159,11 @@ class BoostEngine(
                     }
                     _state.value = _state.value.copy(appsFrozen = frozen)
                     actions += BoostAction(
-                        "Pause background apps",
-                        "$frozen of ${targets.size} stopped",
+                        "Pausar apps em segundo plano",
+                        "$frozen de ${targets.size} parados",
                         applied = frozen > 0,
                         skippedReason = if (frozen == 0) {
-                            "Turn on the force-stop helper in the Apps tab."
+                            "Ative o auxiliar de parada forçada na aba Apps."
                         } else {
                             null
                         },
@@ -175,10 +175,10 @@ class BoostEngine(
         if (settings.boostRestrictsBuckets) {
             if (backend == null) {
                 actions += BoostAction(
-                    "Restrict background work",
-                    "Needs Shizuku",
+                    "Restringir trabalho em segundo plano",
+                    "Precisa do Shizuku",
                     applied = false,
-                    skippedReason = "Requires shell access.",
+                    skippedReason = "Requer acesso ao shell.",
                 )
             } else {
                 var ok = 0
@@ -186,8 +186,8 @@ class BoostEngine(
                     if (backend.setStandbyBucket(pkg, "restricted") is PrivilegeResult.Success) ok++
                 }
                 actions += BoostAction(
-                    "Restrict background work",
-                    "$ok apps moved to the restricted bucket",
+                    "Restringir trabalho em segundo plano",
+                    "$ok apps movidos para o grupo restrito",
                     applied = ok > 0,
                 )
             }
@@ -196,11 +196,11 @@ class BoostEngine(
         if (settings.boostEnablesBatterySaver) {
             val result = privilege.putGlobalSetting("low_power", "1")
             actions += BoostAction(
-                "Turn on Battery Saver",
-                if (result is PrivilegeResult.Success) "Enabled" else "Could not change it",
+                "Ativar Economia de bateria",
+                if (result is PrivilegeResult.Success) "Ativado" else "Não foi possível alterar",
                 applied = result is PrivilegeResult.Success,
                 skippedReason = if (result !is PrivilegeResult.Success) {
-                    "Needs the one-time USB permission in Settings."
+                    "Precisa da permissão única via USB nas Configurações."
                 } else {
                     null
                 },

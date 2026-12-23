@@ -121,13 +121,13 @@ private fun HistoryScreen(
         item {
             Spacer(Modifier.height(8.dp))
             Text(
-                "History",
+                "Histórico",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Text(
-                "Battery use by day and by hour, what used it, and your charging sessions.",
+                "Uso da bateria por dia e por hora, o que a consumiu e suas sessões de carregamento.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -146,13 +146,13 @@ private fun HistoryScreen(
 
         item {
             Spacer(Modifier.height(2.dp))
-            SectionLabel("Last ${WINDOW_MS / 3_600_000} hours, from the live monitor")
+            SectionLabel("Últimas ${WINDOW_MS / 3_600_000} horas, do monitor ao vivo")
         }
 
         item {
             ChartCard(
-                title = "Battery current",
-                caption = "Positive is charge going in, negative is drain.",
+                title = "Corrente da bateria",
+                caption = "Positivo é carga entrando, negativo é consumo.",
                 points = samples.mapNotNull { s -> s.currentMa?.let { ChartPoint(s.timestampMs, it) } },
                 accent = colors.normal,
                 includeZero = true,
@@ -162,8 +162,8 @@ private fun HistoryScreen(
 
         item {
             ChartCard(
-                title = "Battery level",
-                caption = "Percentage over time.",
+                title = "Nível da bateria",
+                caption = "Porcentagem ao longo do tempo.",
                 points = samples.map { ChartPoint(it.timestampMs, it.levelPercent.toFloat()) },
                 accent = colors.good,
                 format = { "${it.toInt()}%" },
@@ -172,8 +172,8 @@ private fun HistoryScreen(
 
         item {
             ChartCard(
-                title = "Temperature",
-                caption = "Sustained highs age a battery faster than cycles do.",
+                title = "Temperatura",
+                caption = "Temperaturas altas prolongadas desgastam a bateria mais rápido que os ciclos.",
                 points = samples.mapNotNull { s -> s.temperatureC?.let { ChartPoint(s.timestampMs, it) } },
                 accent = colors.tempWarm,
                 format = { "${Fmt.temperature(it)} °C" },
@@ -182,15 +182,15 @@ private fun HistoryScreen(
 
         item {
             Spacer(Modifier.height(2.dp))
-            SectionLabel("Charging sessions")
+            SectionLabel("Sessões de carregamento")
         }
 
         if (sessions.isEmpty()) {
             item {
                 GlassCard {
                     Text(
-                        "No sessions recorded yet. Plug in the charger and VoltCore will " +
-                            "log the whole session automatically.",
+                        "Nenhuma sessão registrada ainda. Conecte o carregador e o VoltCore irá " +
+                            "registrar toda a sessão automaticamente.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -233,7 +233,7 @@ private fun ChartCard(
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            "Touch and hold the chart to read a point.",
+            "Toque e segure o gráfico para ler um ponto.",
             style = VoltText.caption,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
         )
@@ -252,7 +252,7 @@ private fun SessionCard(session: SessionEntity) {
             Column {
                 Text(
                     Fmt.clock(session.startedAtMs) + (
-                        session.endedAtMs?.let { " – " + Fmt.clock(it) } ?: " – now"
+                        session.endedAtMs?.let { " – " + Fmt.clock(it) } ?: " – agora"
                         ),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -263,22 +263,22 @@ private fun SessionCard(session: SessionEntity) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (session.isOpen) Badge("Active", colors.good)
+            if (session.isOpen) Badge("Ativa", colors.good)
         }
         Spacer(Modifier.height(4.dp))
         DetailRow(
-            "Level",
+            "Nível",
             session.endLevel?.let { "${session.startLevel}% → $it%" } ?: "${session.startLevel}%",
         )
-        DetailRow("Duration", Fmt.duration(session.durationMs))
-        DetailRow("Charge added", Fmt.mah(session.addedMah)?.let { "$it mAh" })
+        DetailRow("Duração", Fmt.duration(session.durationMs))
+        DetailRow("Carga adicionada", Fmt.mah(session.addedMah)?.let { "$it mAh" })
         DetailRow(
-            "Peak current",
+            "Corrente máxima",
             Fmt.current(session.peakCurrentMa)?.let { "$it ${Fmt.currentUnit(session.peakCurrentMa)}" },
         )
-        DetailRow("Peak power", Fmt.watts(session.peakPowerW)?.let { "$it W" })
+        DetailRow("Potência máxima", Fmt.watts(session.peakPowerW)?.let { "$it W" })
         DetailRow(
-            "Peak temperature",
+            "Temperatura máxima",
             Fmt.temperature(session.peakTemperatureC)?.let { "$it °C" },
             valueColor = session.peakTemperatureC?.let { if (it >= 42f) colors.danger else null },
         )
@@ -309,13 +309,13 @@ private fun BatteryUsageCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                "What used the battery",
+                "O que usou a bateria",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             when (report?.source) {
-                UsageSource.BATTERY_STATS -> Badge("Android estimate", colors.normal)
-                UsageSource.USAGE_STATS -> Badge("Screen time", colors.warn)
+                UsageSource.BATTERY_STATS -> Badge("Estimativa do Android", colors.normal)
+                UsageSource.USAGE_STATS -> Badge("Tempo de tela", colors.warn)
                 else -> Unit
             }
         }
@@ -323,8 +323,8 @@ private fun BatteryUsageCard(
         when (report?.source) {
             UsageSource.BATTERY_STATS -> {
                 Text(
-                    "Android's own estimate for the current battery period, in mAh, " +
-                        "with how much of each app's use happened off screen.",
+                    "Estimativa do próprio Android para o período atual da bateria, em mAh, " +
+                        "com quanto do uso de cada app aconteceu com a tela desligada.",
                     style = VoltText.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -333,11 +333,11 @@ private fun BatteryUsageCard(
                 if (coverage != null && drain != null && coverage < COVERAGE_NOTE_BELOW) {
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "These rows explain ${(coverage * 100).roundToInt()}% of the " +
-                            "${drain.roundToInt()} mAh used this period. Android cannot " +
-                            "pin the rest on any app here: this phone does not report " +
-                            "processor speeds per app, and its power profile rates the " +
-                            "screen far below what screens really draw.",
+                        "Estas linhas explicam ${(coverage * 100).roundToInt()}% dos " +
+                            "${drain.roundToInt()} mAh usados neste período. O Android não consegue " +
+                            "atribuir o restante a nenhum app aqui: este celular não informa " +
+                            "a velocidade do processador por app, e seu perfil de energia classifica " +
+                            "a tela bem abaixo do que as telas realmente consomem.",
                         style = VoltText.caption,
                         color = colors.warn,
                     )
@@ -346,10 +346,10 @@ private fun BatteryUsageCard(
 
             UsageSource.USAGE_STATS -> {
                 Text(
-                    "This is screen time, not drain. Android's per-app battery figures " +
-                        "need the one-time USB permission shown under \"Fill in more " +
-                        "history\" above. Until then, an app that syncs in the background " +
-                        "can cost a lot and still show zero here.",
+                    "Isto é tempo de tela, não consumo. Os valores de bateria por app do Android " +
+                        "precisam da permissão única via USB mostrada em \"Preencher mais " +
+                        "histórico\" acima. Até lá, um app que sincroniza em segundo plano " +
+                        "pode custar muito e ainda mostrar zero aqui.",
                     style = VoltText.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -357,15 +357,15 @@ private fun BatteryUsageCard(
 
             else -> {
                 Text(
-                    "No usage data yet. Allow Usage access for screen time, or make the " +
-                        "one-time USB grant above for Android's per-app battery estimate — " +
-                        "neither needs root or another app.",
+                    "Nenhum dado de uso ainda. Permita o Acesso ao uso para o tempo de tela ou conceda a " +
+                        "permissão única via USB acima para a estimativa de bateria por app do Android — " +
+                        "nenhum dos dois precisa de root ou de outro app.",
                     style = VoltText.caption,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(6.dp))
                 TextButton(onClick = onGrantUsageAccess, contentPadding = PaddingValues(0.dp)) {
-                    Text("Usage access", color = MaterialTheme.colorScheme.primary)
+                    Text("Acesso ao uso", color = MaterialTheme.colorScheme.primary)
                 }
             }
         }
@@ -385,7 +385,7 @@ private fun BatteryUsageCard(
             SectionLabel("${rows.size} of ${all.size}")
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "System apps",
+                    "Apps do sistema",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -444,7 +444,7 @@ private fun UsageRow(entry: AppPowerUse, peak: Double) {
             entry.offScreenShare?.let { share ->
                 val pct = (share * 100).roundToInt()
                 Text(
-                    "$pct% off screen",
+                    "$pct% com a tela desligada",
                     style = VoltText.caption,
                     color = if (share >= HEAVY_OFF_SCREEN) {
                         colors.warn
