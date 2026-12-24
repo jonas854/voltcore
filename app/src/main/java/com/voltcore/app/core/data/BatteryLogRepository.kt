@@ -154,10 +154,63 @@ class BatteryLogRepository(
         var lastLevel = -1
         var lastPlugged: Boolean? = null
         var lastScreen: Boolean? = null
+        var relativeBaseMs: Long? = null
 
         for (line in lines) {
-            val m = HISTORY_LINE.matchEntire(line) ?: continue
-            val (mon, day, hh, mm, ss, ms, lvl, rest) = m.destructured
+            val reset = RELATIVE_RESET_LINE.matchEntire(line)
+            if (reset != null) {
+                val (year, mon, day, hh, mm, ss, ms) = reset.destructured
+                relativeBaseMs = runCatching {
+                    LocalDateTime.of(
+                        year.toInt(), mon.toInt(), day.toInt(),
+                        hh.toInt(), mm.toInt(), ss.toInt(),
+                    )
+                        .plusNanos(ms.takeIf { it.isNotEmpty() }?.toLong()?.times(1_000_000) ?: 0L)
+                        .atZone(zone)
+                        .toInstant()
+                        .toEpochMilli()
+                }.getOrNull()
+                plugged = null
+                screen = null
+                lastLevel = -1
+                lastPlugged = null
+                lastScreen = null
+                continue
+            }
+
+            val absolute = HISTORY_LINE.matchEntire(line)
+            val relative = RELATIVE_HISTORY_LINE.matchEntire(line)
+            val level: Int
+            val rest: String
+            val timestampMs: Long
+
+            when {
+                absolute != null -> {
+                    val (mon, day, hh, mm, ss, ms, lvl, flags) = absolute.destructured
+                    level = lvl.toInt()
+                    rest = flags
+                    timestampMs = runCatching {
+                        var dt = LocalDateTime.of(
+                            thisYear, mon.toInt(), day.toInt(),
+                            hh.toInt(), mm.toInt(), ss.toInt(),
+                        ).plusNanos(ms.toLong() * 1_000_000)
+                        if (dt.atZone(zone).toInstant().toEpochMilli() > nowMs + FUTURE_TOLERANCE_MS) {
+                            dt = dt.minusYears(1)
+                        }
+                        dt.atZone(zone).toInstant().toEpochMilli()
+                    }.getOrNull() ?: continue
+                }
+
+                relative != null -> {
+                    val (offset, lvl, flags) = relative.destructured
+                    val base = relativeBaseMs ?: continue
+                    level = lvl.toInt()
+                    rest = flags
+                    timestampMs = base + parseRelativeOffsetMs(offset)
+                }
+
+                else -> continue
+            }
 
             PLUG.find(rest)?.let { plugged = it.groupValues[1] != "none" }
             if (PLUGGED_ON.containsMatchIn(rest)) plugged = true
@@ -165,20 +218,10 @@ class BatteryLogRepository(
             if (SCREEN_ON.containsMatchIn(rest)) screen = true
             if (SCREEN_OFF.containsMatchIn(rest)) screen = false
 
-            val level = lvl.toInt()
             val p = plugged ?: continue
             if (level == lastLevel && p == lastPlugged && screen == lastScreen) continue
 
-            val t = runCatching {
-                var dt = LocalDateTime.of(thisYear, mon.toInt(), day.toInt(), hh.toInt(), mm.toInt(), ss.toInt())
-                    .plusNanos(ms.toLong() * 1_000_000)
-                if (dt.atZone(zone).toInstant().toEpochMilli() > nowMs + FUTURE_TOLERANCE_MS) {
-                    dt = dt.minusYears(1)
-                }
-                dt.atZone(zone).toInstant().toEpochMilli()
-            }.getOrNull() ?: continue
-
-            out += LevelLogEntity(t, level, p, screen, LevelLogEntity.SOURCE_ANDROID)
+            out += LevelLogEntity(timestampMs, level, p, screen, LevelLogEntity.SOURCE_ANDROID)
             lastLevel = level
             lastPlugged = p
             lastScreen = screen
@@ -259,6 +302,14 @@ class BatteryLogRepository(
         const val KEY_LAST_IMPORT = "last_import_attempt"
 
         val HISTORY_LINE = Regex("""\s+(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})\.(\d{3}) (\d{3}) (.*)""")
+        /**
+         * HyperOS prints a reset timestamp followed by relative offsets, for example:
+         * `0 (14) RESET:TIME: 2026-12-23-22-16-42`
+         * `+1s014ms (2) 100 status=charging ...`
+         */
+        val RELATIVE_RESET_LINE =
+            Regex("""\s*\d+\s+\(\d+\)\s+RESET:TIME:\s+(\d{4})-(\d{2})-(\d{2})-(\d{2})-(\d{2})-(\d{2})(?:\.(\d{3}))?.*""")
+        val RELATIVE_HISTORY_LINE = Regex("""\s*(\S+)\s+\(\d+\)\s+(\d{3})\s+(.*)""")
         val PLUG = Regex("""plug=(\w+)""")
         val PLUGGED_ON = Regex("""(^|\s)\+plugged""")
         val PLUGGED_OFF = Regex("""(^|\s)-plugged""")
@@ -271,5 +322,21 @@ class BatteryLogRepository(
         const val FUTURE_TOLERANCE_MS = 24L * 60 * 60 * 1000
         const val RETENTION_MS = 120L * 24 * 60 * 60 * 1000
         const val INSERT_BATCH = 500
+
+        private fun parseRelativeOffsetMs(value: String): Long {
+            if (value == "0") return 0L
+            var total = 0L
+            Regex("""(\d+)(ms|s|m|h|d)""").findAll(value).forEach { part ->
+                total += part.groupValues[1].toLong() * when (part.groupValues[2]) {
+                    "ms" -> 1L
+                    "s" -> 1_000L
+                    "m" -> 60_000L
+                    "h" -> 3_600_000L
+                    "d" -> 86_400_000L
+                    else -> 0L
+                }
+            }
+            return total
+        }
     }
 }
